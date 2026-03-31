@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CO₂ Emissions Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <h1>Carbon (CO₂) Emissions Dashboard</h1>
+
+  <div class="chart-container">
+    <canvas id="emissionsChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="perCapitaChart"></canvas>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="trendChart"></canvas>
+  </div>
+
+  <script>
+    // Sample dataset (subset from your CSV)
+    const data = [
+      { country: "Afghanistan", year: 2019, kilotons: 6080, perCapita: 0.16 },
+      { country: "Albania", year: 2019, kilotons: 4830, perCapita: 1.69 },
+      { country: "Algeria", year: 2019, kilotons: 171250, perCapita: 4.01 },
+      { country: "Andorra", year: 2019, kilotons: 500, perCapita: 6.55 },
+      { country: "Angola", year: 2019, kilotons: 25210, perCapita: 0.78 },
+      { country: "Argentina", year: 2019, kilotons: 168100, perCapita: 3.74 },
+      { country: "Australia", year: 2019, kilotons: 386530, perCapita: 15.25 }
+    ];
+
+    const labels = data.map(d => d.country);
+
+    // Chart 1: Grouped Bar (Kilotons vs Per Capita)
+    new Chart(document.getElementById("emissionsChart"), {
+      type: "bar",
+      data: {
+        labels: labels,
+        datasets: [
+          {
+            label: "Kilotons of CO₂ (2019)",
+            data: data.map(d => d.kilotons),
+            backgroundColor: "#2E7D32" // deep green
+          },
+          {
+            label: "Metric Tons Per Capita (2019)",
+            data: data.map(d => d.perCapita),
+            backgroundColor: "#0288D1" // ocean blue
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "top" } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+
+    // Chart 2: Pie Chart (Per Capita Distribution)
+    new Chart(document.getElementById("perCapitaChart"), {
+      type: "pie",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Per Capita Emissions",
+          data: data.map(d => d.perCapita),
+          backgroundColor: [
+            "#4CAF50", "#81C784", "#66BB6A", "#388E3C",
+            "#2E7D32", "#1B5E20", "#A5D6A7"
+          ]
+        }]
+      }
+    });
+
+    // Chart 3: Line Chart (Kilotons Trend)
+    new Chart(document.getElementById("trendChart"), {
+      type: "line",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Kilotons Trend (2019)",
+          data: data.map(d => d.kilotons),
+          borderColor: "#388E3C",
+          backgroundColor: "rgba(56, 142, 60, 0.3)",
+          fill: true,
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { position: "top" } },
+        scales: { y: { beginAtZero: true } }
+      }
+    });
+  </script>
+</body>
+</html>

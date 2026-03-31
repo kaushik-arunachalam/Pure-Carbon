@@ -1,0 +1,23 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #E8F5E9; /* soft green background */
+  color: #1B5E20; /* dark green text */
+}
+
+h1 {
+  text-align: center;
+  padding: 20px;
+  font-size: 2em;
+  color: #2E7D32;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.chart-container {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}

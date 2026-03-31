@@ -1,0 +1,40 @@
+cabal-version:      2.4
+name:               carbon-footprint
+version:            1.0.0.0
+synopsis:           Deterministic estimation of sectoral carbon footprints
+description:        A purely functional assessment of emission intensities using Haskell, SQLite, and Chart.js.
+license:            MIT
+author:             Kaush
+maintainer:         kaush@example.com
+category:           Data Science
+
+executable carbon-footprint-app
+    -- The Haskell file containing your 'main' function
+    main-is:          Main.hs
+
+    -- Modules included in this executable, other than Main.
+    -- other-modules:
+
+    -- Language extensions used by modules in this package.
+    -- other-extensions:
+
+    -- External libraries needed to run the project
+    build-depends:    
+        base ^>=4.14.3.0 || ^>=4.15 || ^>=4.16 || ^>=4.17 || ^>=4.18,
+        scotty >= 0.12,
+        cassava >= 0.5,
+        sqlite-simple >= 0.4,
+        aeson >= 2.0,
+        bytestring >= 0.10,
+        vector >= 0.12,
+        text >= 1.2,
+        transformers >= 0.5
+
+    -- Directory containing source files
+    -- hs-source-dirs:   app
+
+    -- Base language which the package is written in
+    default-language: Haskell2010
+
+    -- Common GHC options for better error reporting and performance
+    ghc-options:      -Wall -threaded -rtsopts -with-rtsopts=-N
